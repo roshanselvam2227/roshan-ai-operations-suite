@@ -1,0 +1,21 @@
+product_id,product_name,category,material,finish,unit_of_measure,list_price_myr,bulk_threshold_units
+RM-001,Quarter-turn cam latch 18 mm,Panel latches,Zinc alloy,Chrome plated,piece,9.90,200
+RM-002,Quarter-turn cam latch 30 mm,Panel latches,Zinc alloy,Black powder coat,piece,12.80,100
+RM-003,Keyed cabinet lock 22 mm,Panel latches,Zinc alloy,Chrome plated,piece,16.50,100
+RM-004,Adjustable draw latch 85 mm,Panel latches,304 stainless steel,Polished,piece,23.90,50
+RM-005,Lift-off hinge 50 mm,Hinges,Mild steel,Zinc plated,piece,7.80,200
+RM-006,Lift-off hinge 75 mm,Hinges,304 stainless steel,Brushed,piece,16.80,100
+RM-007,Concealed panel hinge 90 mm,Hinges,Mild steel,Zinc plated,piece,11.50,100
+RM-008,Friction hinge 60 mm,Hinges,Zinc alloy,Black powder coat,piece,29.60,40
+RM-009,Slotted angle bracket 40 x 40 mm,Mounting brackets,Mild steel,Zinc plated,piece,3.40,500
+RM-010,Slotted angle bracket 60 x 60 mm,Mounting brackets,Mild steel,Zinc plated,piece,5.20,250
+RM-011,Corner gusset 80 x 80 mm,Mounting brackets,Aluminium,Clear anodised,piece,8.75,100
+RM-012,Wall mounting bracket 120 mm,Mounting brackets,304 stainless steel,Brushed,piece,14.20,80
+RM-013,Fixed levelling foot M8 x 40 mm,Levelling feet,Mild steel,Zinc plated,piece,6.50,150
+RM-014,Fixed levelling foot M10 x 60 mm,Levelling feet,Mild steel,Zinc plated,piece,9.10,100
+RM-015,Swivel levelling foot M12 x 80 mm,Levelling feet,304 stainless steel,Passivated,piece,21.75,100
+RM-016,Swivel levelling foot M16 x 100 mm,Levelling feet,304 stainless steel,Passivated,piece,33.50,50
+RM-017,Junction box 100 x 100 x 60 mm,Enclosures,ABS plastic,Light grey moulded,piece,19.80,80
+RM-018,Junction box 150 x 110 x 70 mm,Enclosures,ABS plastic,Light grey moulded,piece,32.50,50
+RM-019,Wall enclosure 250 x 200 x 150 mm,Enclosures,Mild steel,Grey powder coat,piece,109.00,20
+RM-020,Wall enclosure 400 x 300 x 200 mm,Enclosures,Mild steel,Grey powder coat,piece,189.00,10

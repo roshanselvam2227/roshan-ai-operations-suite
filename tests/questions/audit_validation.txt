@@ -1,0 +1,25 @@
+# Final release sample, authored after the parser corrections. Freeze with the implementation.
+sales|daily_demand_sales.csv|403,795.67+November|Could you show us our turnover for Nov '26?
+sales|daily_demand_sales.csv|32,093+July|How many July units were bought by customers?
+sales|daily_demand_sales.csv|361,830.08+September|Sum the revenue we generated in Sep.
+sales|daily_demand_sales.csv|5.80%+24,853.95+fell|How did revenue in November 2026 compare to the prior month?
+sales|daily_demand_sales.csv|June+27,057|Give me October unit sales >> And for June instead?
+sales|daily_demand_sales.csv|October+428,649.62|During which month was turnover at its highest?
+stock|inventory.csv|RM-003+210+20 on hold|Can you break down current RM-003 inventory?
+stock|inventory.csv|RM-005+RM-014|Which products are below the safety stock level today?
+stock|inventory.csv|RM-005+198+Short by 2|Can we ship 200 pieces of the 50mm lift-off hinge?
+stock|inventory.csv|55+3 products|How many units are held in our warehouse right now?
+buy|inventory.csv|RM-004+340+@Operations Manager|Should I order more RM-004 today?
+buy|inventory.csv|26 Dec+No immediate|Lead time on RM-005 >> Do we need to replenish it right away?
+forecast|daily_demand_sales.csv|RM-008+502|What's the 30-day forecast for the friction hinge?
+supplier|suppliers.csv|4.35+Bayan Spur|Who is the supplier of rm-005 and what does it cost?
+policy|quality_procedure.docx|Quality Supervisor|Who can sign off on releasing a quality hold?
+approval|procurement_procedure.docx|both+5,250.00|Our order is worth MYR 5250. Who signs off on it?
+approval|procurement_procedure.docx|Procurement Manager alone+5,000.00|Is the second approval required for a purchase of exactly 5k ringgit?
+attention|inventory.csv|RM-010+25 Dec|Which product should I check first and why?
+benchmark|Manual benchmark|pending|Who is winning the AI model comparison so far?
+table|daily_demand_sales.csv|3,660+0 missing|Please check the data for missing values.
+clarify|||How much did we make from online sales in October?
+clarify|||Who approves 750 cartons of goods?
+unavailable||Profit|Calculate the period's net profit from sales
+unsupported|||What is the employee leave allowance?

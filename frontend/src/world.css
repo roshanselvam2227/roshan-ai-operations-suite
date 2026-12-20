@@ -1,0 +1,123 @@
+.world,
+.map2 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 330px;
+  flex: 1;
+  background: radial-gradient(ellipse at 50% 56%, #3981d936, transparent 67%);
+}
+.world:before,
+.map2:before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background-image:
+    linear-gradient(28deg, transparent 48%, #699cff19 49%, transparent 51%),
+    linear-gradient(-28deg, transparent 48%, #699cff19 49%, transparent 51%);
+  background-size: 58px 31px;
+  mask-image: radial-gradient(ellipse, #000 45%, transparent 82%);
+  z-index: -1;
+}
+.world > div:first-child:not(.fallback) {
+  position: absolute !important;
+  inset: 0;
+  cursor: grab;
+}
+.world canvas:active {
+  cursor: grabbing;
+}
+.labels {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.pin,
+.mapbar button {
+  background: var(--header);
+  border: 1px solid color-mix(in srgb, var(--tone, var(--muted)) 44%, var(--line));
+  color: var(--text);
+  box-shadow: 0 3px 10px #09102a37;
+  font-weight: 570;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  font-size: 0.85rem;
+  padding: 8px 11px;
+  border-radius: 20px;
+  pointer-events: auto;
+  transition: background 0.2s;
+}
+.pin i {
+  background: var(--tone);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 9px var(--tone);
+}
+.pin:hover,
+.pin:focus {
+  background: var(--raised);
+  color: var(--tone);
+  z-index: 5;
+}
+.mapbar {
+  position: absolute;
+  bottom: 9px;
+  right: 14px;
+  display: flex;
+  gap: 6px;
+}
+.mapbar button {
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 0.84rem;
+  border-radius: 10px;
+}
+.mapbar svg {
+  width: 16px;
+  height: 16px;
+}
+.fallback {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 26px;
+}
+.racks {
+  min-height: 540px;
+}
+.racks .pin {
+  font-size: 12px;
+  padding: 7px 9px;
+}
+@media (max-width: 740px) {
+  .world {
+    min-height: 320px;
+  }
+  .pin {
+    font-size: 11px;
+    padding: 7px;
+    gap: 4px;
+  }
+  .racks .pin {
+    font-size: 10px;
+    padding: 6px 3px;
+  }
+  .racks .pin i {
+    display: none;
+  }
+  .racks {
+    min-height: 405px;
+  }
+}

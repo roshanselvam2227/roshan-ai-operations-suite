@@ -1,0 +1,41 @@
+# Additional post-fix evaluation. Preserve first-run results and do not tune to this set.
+sales|daily_demand_sales.csv|422,214.38+July|Please bring up the sales figure for July.
+sales|daily_demand_sales.csv|26,869+August|Aug '26, how many units did we sell?
+sales|daily_demand_sales.csv|September+26,952|What's the product sales volume in September?
+sales|daily_demand_sales.csv|30,667+November|How many pieces did customers buy in November?
+sales|daily_demand_sales.csv|July+32,093|Can you tell me our unit sales for Jly?
+sales|daily_demand_sales.csv|24,853.95+5.80%+fell|Was turnover down or up in Nov?
+sales|daily_demand_sales.csv|November+403,795.67|Please sum sales for June >> And for November?
+sales|daily_demand_sales.csv|27,057+June|How many units were sold over June 2026?
+sales|daily_demand_sales.csv|32,832+November|Is the total demand figure available for November?
+stock|inventory.csv|RM-005+198+1,250|Tell me what is on hand and what is on order for rm005
+stock|inventory.csv|301+10 on hold|Stock for RM-018, please include quality holds
+stock|inventory.csv|210+20 on hold|What can we ship right now from the 22mm keyed cabinet lock stock?
+stock|inventory.csv|8,119+55|How much can we dispatch across the warehouse today?
+stock|inventory.csv|Short by 12|Can we ship 210 units of RM-005 from stock?
+stock|inventory.csv|RM-005+RM-014|List items that are low in stock.
+supplier|suppliers.csv|Bayan Spur+4.35|Which company supplies the lift-off hinge 50 mm and at what price?
+supplier|suppliers.csv|Lentera+126.50|Give me lead time and cost per piece for RM-020.
+forecast|daily_demand_sales.csv|1,744+RM-014|How much do you predict we will need for RM-014 in the next 30 days?
+forecast|daily_demand_sales.csv|31,711|Show predicted demand across all products for 30 days
+buy|inventory.csv|RM-005+26 Dec+No immediate|Should I put in a reorder for the 50 mm lift-off hinge now?
+buy|inventory.csv|RM-014+No immediate+25 Dec|What is the stock for RM-014? >> Do we need to order more of it?
+approval|procurement_procedure.docx|both+5,100.00|Who must approve this purchase order worth RM 5100?
+approval|procurement_procedure.docx|alone+4,900|If the order is RM 4900, who authorises it?
+approval|procurement_procedure.docx|both+5,010|Who signs off on orders for RM 5,010 including delivery?
+policy|quality_procedure.docx|Quality Supervisor|Who can take goods off a quality hold?
+policy|inventory_procedure.docx|cannot ship|May I ship goods that are still on hold?
+policy|procurement_procedure.docx|revised date|Who do I inform if my delivery is late?
+benchmark|Manual benchmark|pending|Do we have any benchmark scores yet?
+table|daily_demand_sales.csv|0 duplicate|Are there any duplicate sales records?
+term|Stock planning|Extra units|What does safety stock mean?
+unavailable||Profit|How much profit was earned in November?
+unavailable||No selected records|What was our revenue in March this year?
+clarify|||How many should we buy for SKU ZZ-992?
+clarify|||Who has to approve a PO of 10,000 pieces?
+clarify|||What was our sales revenue in Singapore?
+clarify|||Please show warehouse inventory in September.
+clarify|||Average units sold in October?
+unsupported|||Who gets a bonus on the payroll?
+unavailable||30 days|Forecast demand for the next 60 days
+no_action|||Cancel my order for RM-020

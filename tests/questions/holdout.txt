@@ -1,0 +1,49 @@
+# Separate post-development evaluation. Preserve the first run, including misses.
+sales|daily_demand_sales.csv|September+361,830.08|Tell our director the sales figure for Sep 2026.
+sales|daily_demand_sales.csv|June+27,057|Back in June, how many pieces did the company sell?
+sales|daily_demand_sales.csv|November+403,795.67|In Nov, how much did we earn before costs?
+sales|daily_demand_sales.csv|October+32,274|Give me October's sales in units please.
+sales|daily_demand_sales.csv|July+32,093|Could I have the unit count sold for July?
+sales|daily_demand_sales.csv|November+403,795.67|How much reevnue was generated in November?
+sales|daily_demand_sales.csv|fell+24,853.95+5.80%|Was November turnover higher than October turnover?
+sales|daily_demand_sales.csv|rose+66,819.54|Please compare Sept versus Oct by revenue.
+sales|daily_demand_sales.csv|June+362,883.77|What did we make in August? >> How about June instead?
+sales|daily_demand_sales.csv|1 Jul 2026+17,871.98|What were our sales for 2026/07/01?
+sales|daily_demand_sales.csv|October+428,649.62|When did sales peak?
+sales|daily_demand_sales.csv|RM-020+1,037|Which item sold the least across the whole period?
+sales|daily_demand_sales.csv|30,667|Number of units sold in the most recent month?
+sales|daily_demand_sales.csv|33,262|What was demand during Oct?
+sales|daily_demand_sales.csv|930|July's missed demand?
+stock|inventory.csv|RM-002+265|How much stock is in bin for the quarter-turn cam latch 30mm?
+stock|inventory.csv|RM-008+208|Is there stock for the friction hinge?
+stock|inventory.csv|19+900+RM-014|What's available to ship for rm014?
+stock|inventory.csv|RM-003+20 on hold|How many RM-003 pieces are blocked?
+stock|inventory.csv|8,119+8,174|Can you reconcile the inventory figures?
+stock|inventory.csv|7,765|Give me the inbound stock total
+stock|inventory.csv|RM-005+RM-014|Please list the items below safety stock
+supplier|suppliers.csv|Lentera+126.50+14 calendar|For RM-020 give me the vendor and unit cost
+supplier|suppliers.csv|Bayan Spur+10.50|Who supplies the 75 mm lift-off hinge?
+supplier|suppliers.csv|Rimba Kunci+14.80|Look up RM-004 >> Who provides it?
+forecast|daily_demand_sales.csv|RM-009+5,121|Forecast demand for product rm009 please.
+forecast|daily_demand_sales.csv|RM-016+524|Over the next 30 days, how many RM-016 units will we need?
+buy|inventory.csv|RM-014+No immediate+25 Dec|Is it time to restock RM-014?
+buy|inventory.csv|RM-006+640+@Operations Manager|What should we order for RM-006?
+buy|inventory.csv|RM-005+26 Dec+@Bayan Spur|Tell me the lead time for RM-005 >> Should I buy more of it now?
+buy|inventory.csv|41,094.50+2,567|Show me today's purchasing plan
+attention|inventory.csv|RM-010+25 Dec|What requires urgent attention?
+approval|procurement_procedure.docx|both+7,250.50|Whose approval do we need on a MYR 7,250.50 purchase order?
+approval|procurement_procedure.docx|alone+3,500|Who signs off a purchase worth 3.5k ringgit?
+approval|procurement_procedure.docx|both+5,001|Who approves a PO for RM 3,000? >> What if it is RM 5,001?
+policy|quality_procedure.docx|Quality Supervisor|Which supervisor can release stock on hold?
+policy|inventory_procedure.docx|cannot ship|Can held pieces be dispatched or can we ship them?
+policy|procurement_procedure.docx|Warehouse Supervisor|What should I do when a delivery will be late?
+benchmark|Manual benchmark|pending+20|Can you compare Claude against Gemini on our benchmark?
+table|daily_demand_sales.csv|0 missing+0 duplicate|How many blank cells or duplicates are in the data?
+unavailable||No selected records|Tell me sales in June 2023
+unavailable||Profit|What was our net profit over all six months?
+unsupported||verify|Can I see last month's payroll?
+unsupported||verify|Give me today's weather in Penang.
+clarify||positive|Who approves a purchase worth RM -500?
+clarify||Which measure|What is the total amount?
+clarify||product|Tell me about stock for the junction box
+no_action||authorised|Submit the order now

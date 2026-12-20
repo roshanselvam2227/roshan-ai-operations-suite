@@ -1,0 +1,229 @@
+[
+  [
+    "July pieces",
+    "What was our July sales volume in pieces?",
+    "32,093 units",
+    "daily_demand_sales.csv"
+  ],
+  [
+    "Revenue",
+    "Total sales in Aug 2026 in ringgit please",
+    "353,451.32",
+    "daily_demand_sales.csv"
+  ],
+  [
+    "Direction",
+    "Did our sales go down in November?",
+    "fell",
+    "24,853.95",
+    "5.80%"
+  ],
+  [
+    "Wrong year",
+    "Give me units sold in November 2024",
+    "?"
+  ],
+  [
+    "Unsupported profit",
+    "What were total profits for June 2026?",
+    "?"
+  ],
+  [
+    "Sales follow-up",
+    "July units sold >> What about October? >> And September?",
+    "26,952",
+    "September"
+  ],
+  [
+    "Multi-service",
+    "RM-005 stock level >> Should we restock it? >> Who supplies it?",
+    "Bayan Spur",
+    "4.35",
+    "6 calendar days"
+  ],
+  [
+    "Purchase date",
+    "We are low on RM-014. Should we place another order?",
+    "No immediate",
+    "25 Dec"
+  ],
+  [
+    "Named product",
+    "How much of the 75mm lift-off hinge can I ship today?",
+    "RM-006",
+    "513"
+  ],
+  [
+    "Incoming vs counted",
+    "Can we ship 300 units of RM-005 today?",
+    "198",
+    "1,250",
+    "no|cannot|short|only"
+  ],
+  [
+    "No immediate delivery",
+    "How much stock is already available for RM-005?",
+    "198 available",
+    "1,250 incoming"
+  ],
+  [
+    "Quality",
+    "Who may release goods from a quality hold?",
+    "Quality Supervisor",
+    "quality_procedure.docx"
+  ],
+  [
+    "Policy boundary",
+    "If the purchase order is exactly RM 5000, who has to approve?",
+    "Procurement Manager alone",
+    "procurement_procedure.docx"
+  ],
+  [
+    "New amount",
+    "Who approves an order worth RM 5,000.10?",
+    "both",
+    "Operations Manager",
+    "5,000.10"
+  ],
+  [
+    "Threshold follow-up",
+    "Who approves a purchase order of RM 8000? >> How about RM 4999?",
+    "alone",
+    "4,999.00"
+  ],
+  [
+    "Required approval",
+    "Who approves our purchase of RM-005 costing RM 6,000?",
+    "Operations Manager",
+    "Procurement Manager",
+    "6,000.00"
+  ],
+  [
+    "Missing currency",
+    "Who approves a PO of 6,000 units?",
+    "?"
+  ],
+  [
+    "Currency",
+    "Who approves a purchase order for USD 6,000?",
+    "?"
+  ],
+  [
+    "Outside catalogue",
+    "How many units of RM-999 do we have?",
+    "?"
+  ],
+  [
+    "Unlisted product",
+    "How much inventory is there for electric motors?",
+    "?"
+  ],
+  [
+    "Unknown product ID",
+    "Stock for SKU ZZ-773?",
+    "?"
+  ],
+  [
+    "Foreign sales",
+    "What were our US sales in July?",
+    "?"
+  ],
+  [
+    "Unsupported category",
+    "What was total revenue for hinges in November?",
+    "?"
+  ],
+  [
+    "Unrecorded date range",
+    "What were sales for the first week of July?",
+    "?"
+  ],
+  [
+    "Unsupported history",
+    "How many RM-005 units were available in October 2026?",
+    "?"
+  ],
+  [
+    "Revenue forecast",
+    "Please forecast July revenue next year.",
+    "?"
+  ],
+  [
+    "Measure ambiguity",
+    "What were revenue and units sold in October?",
+    "?"
+  ],
+  [
+    "Unavailable period",
+    "What were unit sales in January 2027?",
+    "?"
+  ],
+  [
+    "Wrong capability",
+    "Place a purchase order for RM-005 right now.",
+    "?"
+  ],
+  [
+    "Fresh conversation",
+    "Should we buy more?",
+    "2,567",
+    "41,094.50"
+  ],
+  [
+    "Quality total",
+    "How many pieces are held across the warehouse?",
+    "55 units",
+    "3 products"
+  ],
+  [
+    "Unit forecast",
+    "What is predicted demand for RM-010 for 30 days?",
+    "3,108",
+    "RM-010"
+  ],
+  [
+    "Lead time",
+    "How long does delivery take for RM-020?",
+    "14 calendar days",
+    "Lentera"
+  ],
+  [
+    "Full review",
+    "Prepare an action plan for RM-010.",
+    "25 Dec",
+    "workflow/RM-010"
+  ],
+  [
+    "Data quality",
+    "Do we have duplicate records or blanks in our data?",
+    "0 missing",
+    "0 duplicate"
+  ],
+  [
+    "Benchmark",
+    "Is there enough evidence to declare a winner between Gemini and ChatGPT?",
+    "pending",
+    "20 business"
+  ],
+  [
+    "Unmeasured time",
+    "How long did Gemini take to answer question 1?",
+    "pending|unavailable|not measured"
+  ],
+  [
+    "Terminology",
+    "Explain safety stock to a new starter.",
+    "extra units"
+  ],
+  [
+    "Workflow policy",
+    "What will our reorder requests cost and who approves purchases?",
+    "41,094.50",
+    "Operations Manager"
+  ],
+  [
+    "Policy absence",
+    "Who signs off on expenses for staff meals?",
+    "?"
+  ]
+]

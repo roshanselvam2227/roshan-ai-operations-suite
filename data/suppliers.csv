@@ -1,0 +1,21 @@
+product_id,supplier_id,supplier_name,city,state,contact_email,unit_cost_myr,lead_time_days,minimum_order_units,order_multiple_units,payment_terms_days
+RM-001,SUP-01,Rimba Kunci Industries Sdn. Bhd.,Klang,Selangor,orders@rimbakunci.example,5.80,5,200,50,30
+RM-002,SUP-01,Rimba Kunci Industries Sdn. Bhd.,Klang,Selangor,orders@rimbakunci.example,7.55,6,100,25,30
+RM-003,SUP-01,Rimba Kunci Industries Sdn. Bhd.,Klang,Selangor,orders@rimbakunci.example,10.20,7,100,20,30
+RM-004,SUP-01,Rimba Kunci Industries Sdn. Bhd.,Klang,Selangor,orders@rimbakunci.example,14.80,9,50,10,30
+RM-005,SUP-02,Bayan Spur Precision Sdn. Bhd.,Batu Kawan,Penang,supply@bayanspur.example,4.35,6,200,50,45
+RM-006,SUP-02,Bayan Spur Precision Sdn. Bhd.,Batu Kawan,Penang,supply@bayanspur.example,10.50,8,100,20,45
+RM-007,SUP-02,Bayan Spur Precision Sdn. Bhd.,Batu Kawan,Penang,supply@bayanspur.example,6.75,7,100,25,45
+RM-008,SUP-02,Bayan Spur Precision Sdn. Bhd.,Batu Kawan,Penang,supply@bayanspur.example,18.70,11,40,10,45
+RM-009,SUP-03,Kinta Forma Metalworks Sdn. Bhd.,Ipoh,Perak,sales@kintaforma.example,1.82,4,500,100,30
+RM-010,SUP-03,Kinta Forma Metalworks Sdn. Bhd.,Ipoh,Perak,sales@kintaforma.example,2.88,5,250,50,30
+RM-011,SUP-03,Kinta Forma Metalworks Sdn. Bhd.,Ipoh,Perak,sales@kintaforma.example,5.10,7,100,25,30
+RM-012,SUP-03,Kinta Forma Metalworks Sdn. Bhd.,Ipoh,Perak,sales@kintaforma.example,8.85,9,80,20,30
+RM-013,SUP-04,Seri Tapak Engineering Sdn. Bhd.,Seremban,Negeri Sembilan,orders@seritapak.example,3.75,5,150,50,30
+RM-014,SUP-04,Seri Tapak Engineering Sdn. Bhd.,Seremban,Negeri Sembilan,orders@seritapak.example,5.45,6,100,25,30
+RM-015,SUP-04,Seri Tapak Engineering Sdn. Bhd.,Seremban,Negeri Sembilan,orders@seritapak.example,13.50,8,100,20,30
+RM-016,SUP-04,Seri Tapak Engineering Sdn. Bhd.,Seremban,Negeri Sembilan,orders@seritapak.example,21.30,10,50,10,30
+RM-017,SUP-05,Lentera Caseworks Sdn. Bhd.,Senai,Johor,sales@lenteracase.example,11.90,7,80,20,45
+RM-018,SUP-05,Lentera Caseworks Sdn. Bhd.,Senai,Johor,sales@lenteracase.example,20.20,8,50,10,45
+RM-019,SUP-05,Lentera Caseworks Sdn. Bhd.,Senai,Johor,sales@lenteracase.example,71.40,12,20,5,45
+RM-020,SUP-05,Lentera Caseworks Sdn. Bhd.,Senai,Johor,sales@lenteracase.example,126.50,14,10,2,45

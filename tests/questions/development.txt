@@ -1,0 +1,72 @@
+# Intent | source substring | mandatory answer fragments (@ for facts) | variants. >> denotes a conversation.
+sales|daily_demand_sales.csv|October 2026+RM 428,649.62+highest|Which month had the highest sales?~Which month generated the most revenue?~Best sales month?~What month had peak turnover?~What was the busiest month by revenue?
+sales|daily_demand_sales.csv|August 2026+353,451.32+lowest|Which month had the lowest sales?~Our worst month for revenue?~What month brought in the least sales?
+sales|daily_demand_sales.csv|November 2026+RM 403,795.67|What was total revenue in November?~Nov 2026 revenue~November turnover~How much revenue did November generate?~Show sales for 2026-11~Give me Novembr sales~What were last month's sales?
+sales|daily_demand_sales.csv|July 2026+32,093 units|How many units sold in July?~How many units did we sell in July?~What were July's total units sold?~How many products were sold during July?~How many pieces did we sell in Jul?~July unit sales~Total units sold during Jully 2026~Quantity sold in July~Volume of sales in July
+sales|daily_demand_sales.csv|October 2026+Revenue+RM 428,649.62|What was October's revenue?~How much revenue did October generate?~What were our October sales?~Oct sales please~What was Octobers revnue?~How much was our turnover in October?
+sales|daily_demand_sales.csv|Revenue+428,649.62+profit|How much did we make in October?~How much money did we make in October 2026?
+sales|daily_demand_sales.csv|24,853.95+5.80%+fell+428,649.62+403,795.67|Did sales go up or down in November?~Compare October and November sales~Revenue change for Nov~How did our turnover change in November?~Oct vs Nov sales~Did revenue increase in November 2026?~Compare November revenue with October
+sales|daily_demand_sales.csv|fell+cannot establish|Why did sales fall in November?
+sales|daily_demand_sales.csv|32,274+30,667+1,607|Compare October and November unit sales
+sales|daily_demand_sales.csv|26,952|Units sold in September?~How many items did we sell in Sept?
+sales|daily_demand_sales.csv|362,883.77|June revenue~How much money did we make in Jun?
+sales|daily_demand_sales.csv|1 Jul 2026+17,871.98|Revenue on 1 July 2026?~2026-07-01 sales?~How much revenue on July 1st?
+sales|daily_demand_sales.csv|30 Nov 2026+1,920|How many units were sold November 30th?~Units sold 2026-11-30
+sales|daily_demand_sales.csv|2,332,824.84|Total sales revenue~Total turnover in 2026
+sales|daily_demand_sales.csv|175,912 units|How many pieces sold in total?~Total sales volume
+sales|daily_demand_sales.csv|Demand+180,895|What was total demand?
+sales|daily_demand_sales.csv|2,165|Unmet demand in November?~November unfilled demand
+sales|daily_demand_sales.csv|97.18%|July fill rate
+sales|daily_demand_sales.csv|RM-009+27,638|Which product sold the most?~Which product had the highest unit sales?
+sales|daily_demand_sales.csv|RM-019+216,321.40|Which product had the highest revenue?
+sales|daily_demand_sales.csv|3,168+RM-005|July units sold for RM-005?~How many lift-off hinge 50 mm units sold in July?
+sales|daily_demand_sales.csv|30,667+November|How many units sold in July? >> And November?
+sales|daily_demand_sales.csv|428,649.62+October|What were November sales? >> And the month before?
+sales|daily_demand_sales.csv|403,795.67|July revenue >> How about November?
+approval|procurement_procedure.docx|Procurement Manager+Operations Manager+both+5,000.00|Who approves purchase orders above RM 5,000?~Who signs off on a PO over RM5000?~What approval is needed for purchases above 5k ringgit?
+approval|procurement_procedure.docx|Procurement Manager+Operations Manager+both+6,000.00|Who approves a purchase order for RM 6,000?~Who approves an RM 6,000 order?~Who approves a PO for MYR6000?~Who signs off on 6k ringgit?~Who authorises an order of 6000?~Who approves an RM 4,000 PO? >> And RM 6000?
+approval|procurement_procedure.docx|Procurement Manager alone+5,000.00|Who approves an order for RM 5,000?~Who approves an order of MYR 5000.00?
+approval|procurement_procedure.docx|Procurement Manager alone+4,999.99|Who approves a PO for 4,999.99 ringgit?
+approval|procurement_procedure.docx|both+5,000.01|Who approves a purchase for RM 5,000.01?
+policy|quality_procedure.docx|Quality Supervisor+clear a hold|Who can clear a quality hold?~Who is allowed to release a hold?~Who can lift a quality hold?~Who can remove a quality hold?~Who authorizes release of held stock?
+policy|inventory_procedure.docx|cannot ship|Can we ship held stock?~Can I dispatch items on quality hold?
+policy|procurement_procedure.docx|Warehouse Supervisor+revised date|What if a delivery is late?~What should we do about a late delivery?
+policy|inventory_procedure.docx|Warehouse Supervisor|Who approves stock adjustments?
+stock|inventory.csv|8,119+8,174+55|How many can we ship?~Available inventory~What is our stock on hand?
+stock|inventory.csv|80,924.63|Total inventory value?~What is our stock worth?
+stock|inventory.csv|2 products+RM-005+RM-014|Which products are low on stock?~Are any items running low?~Stock below safety level?
+stock|inventory.csv|55 units+3 products|How many units are on quality hold?~Which products have held stock?
+stock|inventory.csv|7,765+21 Dec 2026|How many units are incoming?~What deliveries are on the way?
+stock|inventory.csv|0 products|Show excess stock
+stock|inventory.csv|1 product+@RM-010|Which products are at risk?
+stock|inventory.csv|RM-005+198+1,250|Stock for RM-005~Inventory of rm005~How many lift off hinges 50mm are available?~RM 005 stock~Where is the 50 mm lift-off hinge?
+stock|inventory.csv|RM-003+210+20 on hold|How many keyed cabinet locks are available?
+stock|inventory.csv|RM-014+19|Fixed levelling foot M10 x 60 mm stock
+supplier|suppliers.csv|Bayan Spur+4.35+6 calendar days|Who supplies RM-005?~Who is our vendor for the 50mm lift off hinge?~RM005 lead time~What is the unit cost of RM-005?~What is the minimum order for RM-005?
+supplier|suppliers.csv|5 suppliers|How many suppliers do we have?
+supplier|suppliers.csv|4 days+Kinta|Which supplier is fastest?
+forecast|daily_demand_sales.csv|31,711+30 days|Show a demand forecast~What demand is predicted for the next 30 days?
+forecast|daily_demand_sales.csv|2,760+RM-005|What is the forecast for RM-005?~Predict demand for the 50 mm lift-off hinge~Stock of RM-005 >> What is its forecast?
+buy|suppliers.csv|No immediate+26 Dec 2026+198+1,250+849+@2,760+@Procurement Manager|Should we buy more RM-005 today?~Do we need to reorder rm005?~Restock lift-off hinge 50 mm?~Stock of RM-005 >> Should we buy more?
+buy|suppliers.csv|6 purchase requests+2,567+41,094.50|What should we buy today?~Total reorder cost~Which products should we purchase?
+buy|suppliers.csv|340+RM-004+5,032.00+@Operations Manager|Should we reorder RM-004?
+attention|inventory.csv|RM-010+25 Dec 2026|Which product needs attention?~What should I check first?
+attention|inventory.csv|621+shortage|Which product needs attention? >> Why?
+buy|inventory.csv|RM-010+shortage|Which product needs attention? >> Why? >> Should we buy more?
+benchmark|Manual benchmark|pending+20 business|Compare AI models~Which AI model wins?~How is ChatGPT doing?~Show the benchmark results
+table|daily_demand_sales.csv|3,660+0 missing+0 duplicate|Are there duplicate records?~Check for missing data~Are there unusual numbers?
+term|Stock planning|Extra units|What is safety stock?
+term|Stock planning|consider buying|Explain the reorder point
+unavailable||Profit|October profit?~How much net income did we earn?~What is our margin?
+unavailable||No selected records|Show May sales~Revenue in 2025~Units sold in December~September 2027 revenue
+unavailable||30 days|Forecast revenue next month~90 day forecast
+clarify||Which measure|How much?~Show me the total
+clarify||Which product|How much hinge stock is there?
+clarify||outside|Stock for RM-999?
+clarify||positive|Who approves a PO for RM 0?
+clarify||ringgit|Who approves a USD 8000 order?~Who approves a PO for RM 8,00?
+clarify||valid date|Revenue for February 30 2026
+clarify||one product|Compare stock RM-003 versus RM-005
+clarify||first|Units and revenue in November
+unsupported||verify|How many vacation days?~What is the weather?~What is my password?~Show me payroll
+no_action||authorised|Place an order for RM-005~Delete the inventory~Approve this order

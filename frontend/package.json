@@ -1,0 +1,30 @@
+{
+  "name": "roshan-ai-operations-suite",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src",
+    "test": "node --experimental-strip-types --test tests/ui.test.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.4.0",
+    "three": "0.180.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "lucide-react": "0.545.0",
+    "recharts": "3.3.0",
+    "react-is": "19.2.4"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.2",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@types/three": "0.180.0",
+    "eslint": "9.39.1",
+    "typescript-eslint": "8.48.1",
+    "@playwright/test": "1.56.1"
+  }
+}

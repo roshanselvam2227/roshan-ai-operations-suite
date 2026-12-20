@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.jpg binary
+*.png binary
+*.docx binary
+/data/*.csv text eol=crlf
+/backend/warehouse_pair.json text eol=lf

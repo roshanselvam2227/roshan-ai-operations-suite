@@ -1,0 +1,25 @@
+# One final unseen set on the launched revision. Keep the first measurement even if it fails.
+sales|daily_demand_sales.csv|August+2,088|For RM-005, how many did we sell during August?
+sales|daily_demand_sales.csv|November+14,930.55|What was the November revenue for rm014?
+sales|daily_demand_sales.csv|6,409.60|Give me sales in RM for 15 August 2026.
+sales|daily_demand_sales.csv|October+32,274|How many units sold in September? >> What about the next month, October?
+sales|daily_demand_sales.csv|September+October+66,819.54|Was our October revenue higher than September's, and by how much?
+sales|daily_demand_sales.csv|November+403,795.67|In Nov 2026 how much revnue did we generate?
+stock|inventory.csv|RM-014+19+900|Can you tell me what's available and what's incoming for RM-014?
+stock|inventory.csv|RM-003+Short by 5|Can we ship 215 pieces of RM-003 today?
+stock|inventory.csv|RM-018+10 on hold|How many junction boxes are on quality hold?
+stock|inventory.csv|RM-014+RM-005|Which items have fallen below our safety stock?
+buy|inventory.csv|RM-006+640|Do we need to buy more 75 mm lift-off hinges today?
+buy|inventory.csv|RM-003+29 Dec|Show me RM-003 inventory >> When should we order more?
+forecast|daily_demand_sales.csv|RM-011+1,884|What is the expected demand forecast for RM-011 over 30 days?
+supplier|suppliers.csv|Kinta Forma+7 calendar days|Who supplies the corner gusset and what is their lead time?
+approval|procurement_procedure.docx|alone+4,999.99|Who approves a purchase order worth RM 4,999.99?
+approval|procurement_procedure.docx|both+5,001|Who approves a purchase of RM 3,000? >> How about MYR 5001?
+policy|quality_procedure.docx|Quality Supervisor|Who has the authority to clear a hold after inspection?
+table|daily_demand_sales.csv|0 missing+0 duplicate|Check the sales records for missing data and duplicates please.
+attention|inventory.csv|RM-010+25 Dec|Which product needs attention first in the warehouse?
+benchmark|Manual benchmark|pending|Can you compare the AI models and show the results?
+clarify|||Who approves an order for 5,500 units of RM-006?
+unavailable||Profit|Show our profit for October 2026.
+unavailable|||Give me total sales for January 2025.
+unsupported|||How many paid sick days does each employee get?
