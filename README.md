@@ -96,7 +96,9 @@ The visual tour shows where a shipment goes. Delivery, inspection, low-stock and
 
 ## Local data and scope
 
-This repository is for a **single-user local demonstration**. FastAPI serves the application and API together on the loopback interface. Keep the server private. The repository includes no public sharing tunnel, cloud credentials or private database.
+[Public portfolio mode](docs/HOSTING.md) uses a separate start command with temporary visitor sessions, fictional examples, no uploads and no external model connections.
+
+The Windows scripts start a **single-user local demonstration**. FastAPI serves the application and API together on the loopback interface. Keep the server private. The repository includes no public sharing tunnel, cloud credentials or private database.
 
 The app stores extracted document text and editable benchmark results in the ignored `.roshan/` directory. Spreadsheet analysis uses process memory. Downloaded files remain wherever the browser saves them. The reviewed Q01 example is versioned separately from editable entries. Use fictional inputs when demonstrating the project. [Storage, operating modes and data flow](docs/ARCHITECTURE.md) are documented separately.
 

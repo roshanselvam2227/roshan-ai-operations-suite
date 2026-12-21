@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from defusedxml.ElementTree import fromstring
 from pypdf import PdfReader
-from paths import LIBRARY
+from paths import LIBRARY, PUBLIC
 
 SHARED = ("inventory_procedure.docx", "procurement_procedure.docx", "quality_procedure.docx")
 MAX_BYTES = 10 * 1024**2
@@ -167,6 +167,8 @@ def read_library(shared_dir, folder=LIBRARY):
             errors.append(f"{name} is unavailable in Shared Data.")
         except DocumentError as exc:
             errors.append(f"{name} — {exc}")
+    if PUBLIC:
+        return docs, errors
     try:
         paths = sorted(folder.glob("*.json"))
     except OSError:

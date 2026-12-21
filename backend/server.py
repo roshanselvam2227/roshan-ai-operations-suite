@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 import uvicorn
-import analytics
+from paths import PUBLIC
 import assistants
 import laboratory
 
@@ -27,6 +27,9 @@ def error(text, status=400):
 
 @app.middleware("http")
 async def local_only(request: Request, call_next):
+    if PUBLIC:
+        from public_demo import gate
+        return await gate(request, call_next)
     h = request.headers
     host = h.get("host")
     if host not in HOSTS or h.get("origin", "http://" + host) != "http://" + host:
@@ -245,6 +248,7 @@ def upload(file, types):
 
 @app.post("/api/analyst/upload")
 def spreadsheet(file: UploadFile) -> dict:
+    import analytics
     return analytics.preview(*upload(file, {".xls", ".xlsx", ".xlsb", ".csv"}))
 
 
@@ -252,26 +256,31 @@ def spreadsheet(file: UploadFile) -> dict:
 def preview(body: Preview) -> dict:
     if not (body.sample or body.token):
         raise ValueError("Choose a sample or upload a spreadsheet.")
+    import analytics
     return analytics.preview(**body.model_dump())
 
 
 @app.post("/api/analyst/analyse")
 def analyse(body: Analyse) -> dict:
+    import analytics
     return analytics.analyse(**body.model_dump())
 
 
 @app.post("/api/analyst/chart")
 def chart(body: Chart) -> dict:
+    import analytics
     return analytics.chart(**body.model_dump())
 
 
 @app.post("/api/analyst/ask")
 def ask(body: Question) -> dict:
+    import analytics
     return analytics.ask(**body.model_dump())
 
 
 @app.post("/api/analyst/report")
 def analysis_report(body: SheetKey) -> File:
+    import analytics
     return analytics.report(body.token)
 
 
@@ -287,11 +296,15 @@ def index_document(file: UploadFile) -> dict:
 
 @app.post("/api/documents/read")
 def document(body: Document) -> dict:
+    if PUBLIC and body.remove:
+        return error("The three demo procedures are read-only.", 403)
     return assistants.read(**body.model_dump())
 
 
 @app.post("/api/documents/ask")
 def search(body: Search) -> dict:
+    if PUBLIC and body.model:
+        return error("External models are disabled in this demo.", 403)
     return assistants.answer(**body.model_dump())
 
 
@@ -302,6 +315,8 @@ def options() -> dict:
 
 @app.post("/api/workflow/start")
 def review(body: Review) -> dict:
+    if PUBLIC and body.model:
+        return error("External models are disabled in this demo.", 403)
     return assistants.start(**body.model_dump())
 
 

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: roshan-ai-operations-suite
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: bash deploy/build.sh
+    startCommand: python -B backend/hosted.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.12"
+      - key: NODE_VERSION
+        value: "22.23.1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"

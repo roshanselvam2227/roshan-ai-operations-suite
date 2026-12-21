@@ -1,7 +1,7 @@
 """Cross-tool answers and priorities. All company facts come from verified local services."""
 from datetime import date
 import re
-import engine, analytics, assistants, laboratory
+import engine, assistants, laboratory
 from language import parse, has, iso_month
 from reasoning import result, clarify, sales, day, money, pretty, policy, SALES_QUESTIONS
 from types import SimpleNamespace
@@ -146,6 +146,7 @@ from functools import lru_cache
 
 @lru_cache(1)
 def quality_summary(version):
+    import analytics
     a=analytics.preview(sample="Demand & sales")
     d=analytics.analyse(a["token"])
     return {k:d[k] for k in ("count","missing","duplicates","source","flags")}
@@ -157,6 +158,7 @@ def ask(question,context=None,token=""):
     c=engine.company()
     x=parse(question,c.inventory,[iso_month(d) for d in c.months],ctx,snapshot=c.as_of)
     if token:
+        import analytics
         a,scope,*_=analytics.get(token,tuple)
         response=analytics.ask(token,question,{**ctx,"intent":"sales"} if ctx.get("metric") else ctx)
         table=response.get("table") or {}

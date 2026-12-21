@@ -1,6 +1,8 @@
 """In-memory spreadsheet previews and immutable scoped analyses."""
 
 from engine import DATA
+from paths import PUBLIC
+from public_demo import current
 from dataclasses import dataclass
 from datetime import datetime
 from html import escape
@@ -32,16 +34,17 @@ class Sheet:
 def memory(obj=None, token=""):
     with lock:
         now = monotonic()
-        for k, (t, _) in list(cache.items()):
+        owner = current.get().owner if PUBLIC else None
+        for k, (t, _, _) in list(cache.items()):
             if now - t > 1800:
                 del cache[k]
         if token:
-            if token not in cache:
-                raise ValueError("This table expired. Open the sample or upload your file again.")
+            if token not in cache or cache[token][2] != owner:
+                raise ValueError("This table expired. Open the sample again.")
             obj = cache.pop(token)[1]
         else:
             token = token_urlsafe(24)
-        cache[token] = (now, obj)
+        cache[token] = (now, obj, owner)
         while len(cache) > 12:
             del cache[next(iter(cache))]
         return token
@@ -49,7 +52,7 @@ def memory(obj=None, token=""):
 
 def get(token, kind):
     with lock:
-        if not token or token not in cache:
+        if not token or token not in cache or (PUBLIC and cache[token][2] != current.get().owner):
             raise ValueError("Reopen the file or sample to continue.")
         obj = cache[memory(token=token)][1]
         if not isinstance(obj, kind):

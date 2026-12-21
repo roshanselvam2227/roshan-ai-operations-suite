@@ -1,3 +1,4 @@
+import { publicDemo } from './lib'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import {
   Truck,
@@ -32,7 +33,7 @@ const titles = [
 const places = ['Warehouse', 'Data office', 'Library', 'Freight terminal', 'Test laboratory']
 const hints = [
   'Check what’s running low and see when to reorder.',
-  'Explore six months of sales or upload your own spreadsheet.',
+  publicDemo ? 'Explore six months of sales and compare sample products.' : 'Explore six months of sales or upload your own spreadsheet.',
   'Ask a question and open the exact passage behind the answer.',
   'Bring stock, sales and procedures together in one review.',
   'Give real replies the same test. Rate them side by side.',

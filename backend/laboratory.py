@@ -1,6 +1,7 @@
 """Manual benchmarking. Retain legacy timed rubric and keep missing measurements blank."""
 
 from engine import DB
+from paths import PUBLIC
 from dataclasses import asdict
 import model_benchmark as bm
 import benchmark_report
@@ -18,6 +19,8 @@ def compare(action="read", run=0, models=None, name="", repeated=False, model=""
         return dict(file=warehouse.report(study))
     with bm.database(DB) as db:
         runs = bm.comparisons(db)
+        if PUBLIC and action == "create" and len(runs) >= 10:
+            raise ValueError("This session allows up to ten comparisons.")
         if run and run not in runs:
             raise ValueError("Select an existing comparison.")
         current = runs[run or next(iter(runs))]

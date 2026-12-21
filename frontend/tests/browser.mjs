@@ -3,7 +3,10 @@ import { chromium, expect } from '@playwright/test'
 import { writeFile, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 const [mode, folder] = process.argv.slice(2)
-const url = 'http://127.0.0.1:8766/'
+const demo = Boolean(process.env.ROSHAN_DEMO_URL)
+const url = process.env.ROSHAN_DEMO_URL || 'http://127.0.0.1:8766/'
+if (demo && url !== 'http://127.0.0.1:8767/' && !/^https:\/\/roshan-ai-operations-suite[a-z0-9-]*\.onrender\.com\/$/.test(url))
+  throw new Error('Unexpected demo address')
 
 const browser = await chromium.launch({
   headless: true,
@@ -119,6 +122,7 @@ try {
   const start = Date.now()
   await p.goto(url, { waitUntil: 'domcontentloaded' })
   await shown(text('Check my stock'))
+  if (demo) await expect(p.locator('html')).toHaveAttribute('data-demo','public')
   record('home tasks visible ms', Date.now() - start)
   if (['all', 'motion'].includes(mode)) {
     await run('briefing-and-questions', async()=>{
@@ -492,6 +496,11 @@ async function journeys() {
     await shown(text('Rows per range'))
     await button('Which product sold the most?').click()
     await shown(p.getByText(/RM-009 sold the most units/))
+    if (demo) {
+      await expect(p.locator('input[type=file]')).toHaveCount(0)
+      await download('Download report', '2,332,824.84')
+      return
+    }
     const file = p.locator('input[type=file][accept*="csv"]')
     await file.setInputFiles({ name: 'no.exe', mimeType: 'text/plain', buffer: Buffer.from('x') })
     await shown(p.getByText(/Choose one of these formats/))
@@ -517,6 +526,13 @@ async function journeys() {
     await p.getByText(/View source · procurement/).click()
     await shot('07-documents')
     await button('New conversation').click()
+    if (demo) {
+      await expect(p.locator('input[type=file]')).toHaveCount(0)
+      await p.getByLabel('Company question').fill('Who approves overtime pay?')
+      await button('Ask').last().click()
+      await shown(text('No answer found'))
+      return
+    }
     const file = p.locator('input[type=file][accept*="pdf"]')
     await file.setInputFiles({
       name: 'Parking.txt',
@@ -574,6 +590,13 @@ async function journeys() {
     await go('Compare')
     await shown(text('Compare AI models'))
     await shown(text('Verified comparison'))
+    if (demo) {
+      const area = p.getByTestId('verified-pair')
+      await expect(area.getByText('4 / 4 correct', { exact: true })).toHaveCount(2)
+      await button('Original replies').click()
+      await expect(area.getByTestId('original-answer')).toHaveCount(2)
+      await download('Download report', '8,119')
+    }
     await button('Manual testing').click()
     await text('Reference answer · four accuracy points').click()
     await shown(p.getByText(/The count matches the expected balance/))
@@ -583,8 +606,15 @@ async function journeys() {
     await button('Choose models').click()
     await p.getByRole('dialog').locator('textarea').fill('ChatGPT\nGemini')
     await button('Save test').click()
-    await shown(p.getByText('Saved on this PC'))
+    await shown(p.getByText(demo ? 'Saved for this session' : 'Saved on this PC'))
     const answer = p.getByLabel('Actual answer').first()
+    if (demo) {
+      await expect(answer).toHaveValue('')
+      const pair = JSON.parse(await readFile('../backend/warehouse_pair.json', 'utf8'))
+      await answer.fill(pair.chatgpt)
+      await button('Save answer').first().click()
+      await shown(text('Saved draft'))
+    }
     if ((await answer.inputValue()).length === 690) {
       await shown(text('Saved draft'))
       await download('Download report', '8,119')
@@ -598,7 +628,7 @@ async function journeys() {
     await button('New test').click()
     await p.getByLabel('Test name').fill('Empty QA comparison')
     await button('Save test').click()
-    await shown(p.getByText('Saved on this PC'))
+    await shown(p.getByText(demo ? 'Saved for this session' : 'Saved on this PC'))
     await p.getByLabel('Topic').selectOption('Procurement')
     await shown(p.getByText(/Comparison pending/))
   })

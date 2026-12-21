@@ -1,3 +1,4 @@
+import { publicDemo } from '../lib'
 import { useEffect, useState } from 'react'
 import { api, message, type Data } from '../lib'
 import { Busy, Choices, ErrorBox, Export, Head, Stats, Status, Table, useQuery, useShell } from '../ui'
@@ -71,7 +72,7 @@ export default function Workflow({ id }: { id: string }) {
               rows={3}
             />
             <div className="toolbar">
-              <small>Uses the sample company and local library.</small>
+              <small>{publicDemo ? 'Uses fictional data and the three sample procedures.' : 'Uses the sample company and local library.'}</small>
               {running ? (
                 <button
                   type="button"
@@ -99,7 +100,7 @@ export default function Workflow({ id }: { id: string }) {
               />
             </>
           )}
-          <Local model={model} select={choose} workflow />
+          {publicDemo ? <small>Use fictional examples only. External AI is off.</small> : <Local model={model} select={choose} workflow />}
         </section>
         <section className="card stack">
           <div className="toolbar">

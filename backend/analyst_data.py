@@ -10,7 +10,6 @@ from zipfile import ZipFile, BadZipFile
 import numpy as np
 import pandas as pd
 from python_calamine import CalamineWorkbook, CalamineError
-from sklearn.ensemble import IsolationForest
 
 
 SAMPLES = {"Demand & sales": "daily_demand_sales.csv", "Inventory": "inventory.csv",
@@ -224,6 +223,7 @@ def detect(numbers, products=None):
         scaled = ((valid-middle)/scale).to_numpy().reshape(-1,1)
         if np.ptp(scaled)==0:
             continue
+        from sklearn.ensemble import IsolationForest
         forest = IsolationForest(n_estimators=80,max_samples=min(len(valid),256),
                                  random_state=42,contamination="auto",n_jobs=1)
         forest.fit(scaled)

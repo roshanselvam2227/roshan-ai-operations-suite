@@ -10,7 +10,7 @@ from statistics import fmean, median
 
 from benchmark_questions import CATEGORIES, QUESTIONS, VERSION
 
-from paths import DB as DB_PATH
+from paths import DB as DB_PATH, PUBLIC
 DEFAULTS = ("ChatGPT","Gemini","Claude")
 WEIGHTS = {"Accuracy":40,"Clarity":15,"Consistency":15,"Usefulness":20,"Speed":10}
 LEVELS = {
@@ -116,10 +116,23 @@ def model_names(names):
 
 
 @contextmanager
-def database(path=DB_PATH):
+def connection(path):
+    if PUBLIC:
+        from public_demo import current
+        with current.get().connection() as db:
+            yield db
+        return
     path.parent.mkdir(parents=True,exist_ok=True)
     db = sqlite3.connect(path,timeout=5)
     try:
+        yield db
+    finally:
+        db.close()
+
+
+@contextmanager
+def database(path=DB_PATH):
+    with connection(path) as db:
         with db:
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("""CREATE TABLE IF NOT EXISTS comparisons (
@@ -131,8 +144,6 @@ def database(path=DB_PATH):
             if not comparisons(db):
                 create(db,"Comparison 1",False,DEFAULTS)
             yield db
-    finally:
-        db.close()
 
 
 def comparisons(db):

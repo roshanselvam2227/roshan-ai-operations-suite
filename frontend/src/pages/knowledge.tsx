@@ -1,3 +1,4 @@
+import { publicDemo } from '../lib'
 import { useEffect, useState, useRef } from 'react'
 import { ArrowUp, BookOpen, RefreshCw, Trash2 } from 'lucide-react'
 import {
@@ -85,7 +86,7 @@ export default function Knowledge({ id }: { id: string }) {
       <Head
         name="knowledge"
         title="Ask a company question"
-        sub="Find exact words in the procedures and your local documents."
+        sub={publicDemo ? "Search the three sample procedures and check their sources." : "Find exact words in the procedures and your local documents."}
       >
         <button
           disabled={busy}
@@ -164,7 +165,7 @@ export default function Knowledge({ id }: { id: string }) {
                 <Choices items={examples} pick={ask} />
               </>
             )}
-            <Local model={model} select={choose} />
+            {publicDemo ? <small>Use fictional questions only. External AI is off.</small> : <Local model={model} select={choose} />}
           </section>
           <div className="stack" aria-live="polite">
             {chat.map((r, i) => (
@@ -208,13 +209,13 @@ export default function Knowledge({ id }: { id: string }) {
             <h2>Document library</h2>
             <button
               aria-label="Refresh index"
-              title="Re-read procedures and indexed uploads"
+              title="Re-read the document index"
               onClick={retry}
             >
               <RefreshCw size={17} />
             </button>
           </div>
-          <Upload
+          {!publicDemo && <Upload
             path="documents/upload"
             types=".pdf,.docx,.txt"
             label="Add document"
@@ -223,10 +224,10 @@ export default function Knowledge({ id }: { id: string }) {
               retry()
               notify('Indexed ' + v.count + ' passages. Searching this document.')
             }}
-          />
+          />}
           <small>
-            Extracted text stays on this PC until removed. Shared procedures are read-only. Refresh to
-            re-read sources.
+            {publicDemo ? 'Read-only procedures · Uploads are off in this public demo.'
+              : 'Extracted text stays on this PC until removed. Shared procedures are read-only. Refresh to re-read sources.'}
           </small>
           <SearchBox label="Find a document" value={search} set={find} />
           {pending}
@@ -246,7 +247,7 @@ export default function Knowledge({ id }: { id: string }) {
                   <BookOpen size={16} />
                   Preview
                 </button>
-                {!v.shared && (
+                {!publicDemo && !v.shared && (
                   <button onClick={() => remove(v)}>
                     <Trash2 size={16} />
                     Remove

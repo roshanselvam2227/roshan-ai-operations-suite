@@ -8,6 +8,7 @@ import os
 import csv
 import io
 import server
+import analytics
 import assistants
 import laboratory
 from fastapi.testclient import TestClient
@@ -64,7 +65,7 @@ class LocalTests(unittest.TestCase):
         self.assertEqual(list(csv.DictReader(io.StringIO(report)))[0]["product_id"], "RM-005")
 
     def test_tables(self):
-        for name in server.analytics.samples:
+        for name in analytics.samples:
             info = self.post("analyst/preview", sample=name)
             v = self.post("analyst/analyse", token=info["token"])
             self.assertIn("<html", self.post("analyst/report", token=v["token"])["file"])

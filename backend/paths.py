@@ -2,6 +2,7 @@
 from pathlib import Path
 import os
 
+PUBLIC = os.environ.get("ROSHAN_DEMO") == "1" or os.environ.get("RENDER") == "true"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 WEB = ROOT / "frontend" / "dist"

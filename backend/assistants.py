@@ -1,5 +1,7 @@
 """Local document search and bounded workflow execution."""
 
+from paths import PUBLIC
+from public_demo import current
 import threading
 import time
 import secrets
@@ -123,6 +125,7 @@ def start(problem, model=""):
         if len(jobs) >= 15:
             del jobs[next(k for k, j in jobs.items() if j["done"])]
         job = jobs[key] = dict(
+            owner=current.get().owner if PUBLIC else None,
             time=time.monotonic(),
             question=problem,
             states=[["Waiting", d] for _, d, _ in bw.ROLES],
@@ -170,7 +173,7 @@ def start(problem, model=""):
 def progress(key, action="read"):
     with lock:
         j = jobs.get(key)
-        if not j:
+        if not j or (PUBLIC and j["owner"] != current.get().owner):
             raise ValueError("Review expired. Run the checks again.")
         if action == "cancel" and not j["done"]:
             j["cancel"] = True

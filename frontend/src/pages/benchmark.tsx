@@ -1,3 +1,4 @@
+import { publicDemo } from '../lib'
 import { useEffect, useState } from 'react'
 import { Copy, Plus, SlidersHorizontal } from 'lucide-react'
 import { api, message, num, type Data } from '../lib'
@@ -335,7 +336,7 @@ export default function Benchmark({ active }: { active: boolean }) {
         ? 'Answer removed'
         : payload.action === 'read'
           ? 'Comparison opened'
-          : 'Saved on this PC',
+          : publicDemo ? 'Saved for this session' : 'Saved on this PC',
     )
   }
   function settings(kind: string) {
@@ -350,7 +351,7 @@ export default function Benchmark({ active }: { active: boolean }) {
       <Head
         name="benchmark"
         title="Compare AI models"
-        sub={reviewing ? "One prompt · Two genuine replies · Untimed review" : "Manual testing · Paste real answers and give your own ratings."}
+        sub={reviewing ? "One prompt · Two genuine replies · Untimed review" : publicDemo ? "Use non-sensitive answers only. Drafts expire after 30 minutes idle or a server restart." : "Manual testing · Paste real answers and give your own ratings."}
       >
         <Export
           disabled={!reviewing && !d.entries.length}

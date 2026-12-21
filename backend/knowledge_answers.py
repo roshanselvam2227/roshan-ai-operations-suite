@@ -4,6 +4,7 @@ from http.client import HTTPConnection, HTTPException
 import json
 import re
 
+from paths import PUBLIC
 from knowledge_documents import clean
 from knowledge_search import EMPTY, retrieve
 
@@ -20,6 +21,8 @@ class Answer:
 
 
 def loopback(path, payload=None):
+    if PUBLIC:
+        raise ValueError("Model connections are off in the demo.")
     # A numeric loopback address, no HTTP proxy, redirect following, keys or remote fallback.
     connection = HTTPConnection("127.0.0.1", 1234, timeout=40 if payload else 1)
     try:
@@ -38,6 +41,8 @@ def loopback(path, payload=None):
 
 def loaded_models():
     """LM Studio v0 exposes loaded state. Never request a just-in-time model download."""
+    if PUBLIC:
+        return ()
     try:
         data = loopback("/api/v0/models")
         return tuple(x["id"] for x in data["data"] if x.get("state")=="loaded"

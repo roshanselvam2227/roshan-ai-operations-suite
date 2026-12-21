@@ -5,7 +5,7 @@ import { ArrowRight, Check, Menu, Moon, Play, Settings2, Sun, X } from 'lucide-r
 import './base.css'
 import './layout.css'
 import { Busy, Context, Modal, Tabs, tools } from './ui'
-import { pages, reduced, route, type Page } from './lib'
+import { publicDemo, pages, reduced, route, type Page } from './lib'
 import Home from './Home'
 import './studio.css'
 import './flow.css'
@@ -34,7 +34,7 @@ class Recover extends Component<{ children: ReactNode }, { error: boolean }> {
   render() {
     return this.state.error ? (
       <div className="card stack" role="alert">
-        This view could not open. Try again or restart the local app.
+        This view could not open. Refresh the page to try again.
         <button onClick={() => location.reload()}>Reload app</button>
       </div>
     ) : (
@@ -127,7 +127,7 @@ function App() {
           <a href="#home" className="brands">
             <img src="/mark.svg" alt="" />
             <span>
-              Roshan AI<small>Operations Suite 3.0</small>
+              Roshan AI<small>Operations Suite 3.0{publicDemo ? ' · Demo' : ''}</small>
             </span>
           </a>
           <nav className={open ? 'open' : ''} aria-label="Tools">
@@ -237,7 +237,7 @@ function App() {
       </main>
       <footer className="wrap">
         <span>Roshan Manufacturing Sdn. Bhd. · Fictional sample company</span>
-        <span>Local workspace · Decisions stay with you</span>
+        <span>{publicDemo ? 'Public demo · Use fictional information only' : 'Local workspace · Decisions stay with you'}</span>
       </footer>
       {toast && (
         <div role="status" className="toast row">
@@ -280,8 +280,9 @@ function App() {
               : 'Preferences are saved in this browser.'}
           </p>
           <p>
-            Documents and model comparisons are saved on this PC. Spreadsheet analysis stays in local
-            memory. Close your tab to clear the conversation view.
+             {publicDemo
+              ? 'Fictional data only. Uploads and external AI are off. Temporary comparisons expire after 30 minutes of inactivity or a server restart.'
+              : 'Documents and model comparisons are saved on this PC. Spreadsheet analysis stays in local memory. Close your tab to clear the conversation view.'}
           </p>
           <button onClick={()=>{show(false);if(!tour)location.hash='home';demo(!tour)}}>{tour?'Leave guided demo':'Start guided demo'}</button>
           <button className="primary" onClick={() => show(false)}>

@@ -1,3 +1,4 @@
+import { publicDemo } from '../lib'
 import { useContext,useEffect, useRef, useState } from 'react'
 import { Busy, Choices, ErrorBox, Export, Head, Stats, Status, Table, Tabs, Upload, useShell } from '../ui'
 import { api, message, num, type Data } from '../lib'
@@ -298,7 +299,7 @@ export default function Analyst({ id, active }: { id: string; active: boolean })
       <Head
         name="analyst"
         title="Understand my data"
-        sub="Pick an example or open a spreadsheet. Your files stay on this PC."
+        sub={publicDemo ? "Choose a fictional sample table to explore." : "Pick an example or open a spreadsheet. Your files stay on this PC."}
       />
       <div className="split">
         <section className="card stack">
@@ -316,7 +317,12 @@ export default function Analyst({ id, active }: { id: string; active: boolean })
             ))}
           </div>
         </section>
-        <Upload
+        {publicDemo ? (
+          <section className="card stack">
+            <h2>Start with Demand &amp; sales</h2>
+            <p>Choose a table, then select Analyse data to see trends and unusual numbers. Uploads are off in this public demo.</p>
+          </section>
+        ) : <Upload
           types=".csv,.xls,.xlsx,.xlsb"
           path="analyst/upload"
           done={(info) => {
@@ -325,7 +331,7 @@ export default function Analyst({ id, active }: { id: string; active: boolean })
             open(info)
           }}
           label={s && !s.sample ? 'Replace file' : 'Select file'}
-        />
+        />}
       </div>
       {s && (
         <section className="card stack">

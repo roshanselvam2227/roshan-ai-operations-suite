@@ -1,3 +1,4 @@
+export const publicDemo = typeof document !== 'undefined' && document.documentElement.dataset.demo === 'public'
 export type Page = 'home' | 'inventory' | 'analyst' | 'knowledge' | 'workflow' | 'benchmark'
 export type Link = { page: Page; id?: string }
 export type Data = Record<string, any>
@@ -21,13 +22,13 @@ export const match = (values: unknown[], search: string) =>
   values.join(' ').toLowerCase().includes(search.trim().toLowerCase())
 export const reduced = (preference: string, system: boolean) => system || preference === 'yes'
 export const message = (e: unknown) =>
-  e instanceof Error ? e.message : 'Try again. Check that the local server is running.'
+  e instanceof Error ? e.message : 'Please refresh the page and try again.'
 export function validateFile(file: File, types: string) {
   if (!(file.size > 0 && file.size <= 10485760)) throw Error('Choose a non-empty file up to 10 MB.')
   if (!types.split(',').some((ext) => file.name.toLowerCase().endsWith(ext)))
     throw Error('Choose one of these formats — ' + types)
 }
-const offline = 'Cannot reach the local service. Open Start Roshan 3.0 and try again.'
+const offline = publicDemo ? 'The free demo may be waking up. Wait a minute, then refresh.' : 'Cannot reach the local service. Open Start Roshan 3.0 and try again.'
 export async function api<T = Data>(path: string, payload?: unknown, signal?: AbortSignal): Promise<T> {
   const response = await fetch('/api/' + path, {
     method: payload === undefined ? 'GET' : 'POST',
@@ -38,7 +39,7 @@ export async function api<T = Data>(path: string, payload?: unknown, signal?: Ab
     throw e.name === 'AbortError' ? e : Error(offline)
   })
   const data = await response.json().catch(() => {
-    throw Error('The server could not finish. Try a smaller selection.')
+    throw Error(publicDemo ? offline : 'The server could not finish. Try a smaller selection.')
   })
   if (!response.ok) throw Error(data.error || 'Check your entries and try again.')
   return data
